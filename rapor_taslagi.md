@@ -14,3 +14,31 @@ Yazılım projeleri büyüdükçe ve yeni özellikler eklendikçe, kodun iç yap
 3. **Standart Eksikliği:** Yapılan iyileştirmeler uluslararası yazılım kalite standardı olan **ISO/IEC 25023** ile doğrudan ilişkilendirilmemektedir.
 
 **Makalenin Temel Hedefi:** Yazarlar, OOP projelerindeki yapısal bozulmaları (Code Smells) gidermek için uygulanan refactoring işlemlerinin yazılım kalitesini gerçekten artırıp artırmadığını **matematiksel formüllerle** ve **ISO/IEC 25023** metrikleriyle nesnel olarak ölçen yeni bir çerçeve (framework) geliştirmiştir.
+
+---
+
+## 2. Kod Kokuları (Code Smells) Nedir ve Nasıl Sınıflandırılır?
+**Kod Kokusu (Code Smell):** Programın çalışmasını hemen durdurmayan ancak arka planda tasarımın kötüleştiğini gösteren, ileride hata yapma riskini artıran ve kodun bakımını zorlaştıran yapısal kusurlardır. Makalede **5 ana kategori altında 17 farklı kod kokusu** incelenmiştir:
+
+1. **Bloaters (Aşırı Büyüyen Yapılar):** Zamanla kontrolsüzce büyüyen kodlardır.
+   * *Long Method (Uzun Metot):* Tek bir metodun onlarca satır kod içerip birden fazla işi yapmasıdır.
+   * *Large Class (Büyük Sınıf):* Tek bir sınıfın çok fazla görev ve değişken üstlenmesidir.
+   * *Primitive Obsession:* Küçük nesneler (örneğin Para Birimi, Telefon Numarası) oluşturmak yerine sürekli `int`, `string` gibi temel veri tiplerinin kullanılmasıdır.
+
+2. **Object-Oriented Abusers (OOP İlkelerini Yanlış Kullananlar):** Nesne yönelimli programlamanın temel kurallarına (kalıtım, polimorfizm, kapsülleme) aykırı yapılardır.
+   * *Switch Statement:* Polimorfizm kullanmak yerine uzun `switch-case` veya `if-else` blokları yazmaktır.
+   * *Refused Bequest:* Alt sınıfın, üst sınıftan miras aldığı metotları kullanmamasıdır.
+   * *Temporary Field & Alternative Classes:* Sadece belirli durumlarda kullanılan geçici değişkenler ve aynı işi farklı isimlerle yapan sınıflardır.
+
+3. **Dispensables (Gereksiz / Fazlalık Yapılar):** Silindiğinde programın çalışmasını bozmayan gereksiz parçalardır.
+   * *Duplicate Code (Tekrar Eden Kod):* Aynı kod bloğunun kopyala-yapıştır yapılarak farklı yerlerde kullanılmasıdır.
+   * *Lazy Class (Tembel Sınıf):* Neredeyse hiçbir iş yapmayan, sistemde gereksiz kalabalık oluşturan sınıflardır.
+
+4. **Couplers (Aşırı Bağımlı Yapılar):** Sınıfların birbirine gereğinden fazla bağımlı olmasıdır.
+   * *Feature Envy (Özellik Kıskançlığı):* Bir metodun kendi sınıfının verilerinden çok başka bir sınıfın verilerini kullanmasıdır.
+   * *Inappropriate Intimacy, Message Chains, Middleman, Incomplete Library Class:* Sınıfların birbirinin gizli detaylarına erişmesi ve `a.getB().getC().getD()` gibi uzun çağrı zincirleri oluşturmasıdır.
+
+5. **Change Preventers (Değişikliği Zorlaştıran Yapılar):** Küçük bir güncelleme yapmak istendiğinde projenin birçok yerini değiştirmeyi gerektiren sorunlardır.
+   * *Divergent Change:* Tek bir sınıfın farklı sebeplerle sürekli değiştirilmesidir.
+   * *Shotgun Surgery (Pompalı Tüfek Ameliyatı):* Tek bir özelliği değiştirmek için sistemdeki 10 farklı sınıfta küçük değişiklikler yapmak zorunda kalmaktır.
+   * *Parallel Inheritance Hierarchy:* Bir sınıfa alt sınıf eklendiğinde başka bir yerde de mecburen yeni bir alt sınıf açmaktır.
