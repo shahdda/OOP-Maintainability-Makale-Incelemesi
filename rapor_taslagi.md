@@ -42,3 +42,16 @@ Yazılım projeleri büyüdükçe ve yeni özellikler eklendikçe, kodun iç yap
    * *Divergent Change:* Tek bir sınıfın farklı sebeplerle sürekli değiştirilmesidir.
    * *Shotgun Surgery (Pompalı Tüfek Ameliyatı):* Tek bir özelliği değiştirmek için sistemdeki 10 farklı sınıfta küçük değişiklikler yapmak zorunda kalmaktır.
    * *Parallel Inheritance Hierarchy:* Bir sınıfa alt sınıf eklendiğinde başka bir yerde de mecburen yeni bir alt sınıf açmaktır.
+
+---
+
+## 3. Refactoring (Yeniden Düzenleme) Teknikleri ve Literatür Özeti
+**Refactoring:** Yazılımın dışarıdan görünen davranışını (kullanıcıya sunduğu sonucu) hiç değiştirmeden, iç kod yapısını daha temiz, anlaşılır ve esnek hale getirme işlemidir. Literatürde incelenen 30 çalışmanın 18'i refactoring'in kaliteyi artırdığını gösterirken, 12'si plansız yapılan refactoring işlemlerinin yeni hatalar doğurabildiğini (örneğin Cedrim ve ark. %33.3 oranında yeni kod kokusu oluşabildiğini) ortaya koymuştur.
+
+Bu nedenle makalede OOP sistemlerinde en etkili ve güvenli kabul edilen **3 temel refactoring tekniği** seçilmiştir:
+
+| Refactoring Tekniği | Ne İşe Yarar? (Basit Açıklama) | Hangi Kod Kokularını Çözer? |
+| :--- | :--- | :--- |
+| **Extract Method** *(Metot Çıkarma)* | Çok uzun ve karmaşık bir metodun içindeki belirli bir görev bloğunu kesip ayrı, kısa ve anlamlı isimli bir metot haline getirir. | Long Method, Duplicate Code, Switch Statement, Shotgun Surgery, Primitive Obsession |
+| **Move Method** *(Metot Taşıma)* | Başka bir sınıfın verilerini daha çok kullanan bir metodu, ait olduğu gerçek sınıfa taşır. | Feature Envy, Lazy Class, Inappropriate Intimacy |
+| **Extract Class** *(Sınıf Çıkarma)* | Çok fazla görevi olan büyük bir sınıfı bölerek, her biri tek bir sorumluluğa sahip yeni ve küçük sınıflar oluşturur. | Large Class, Divergent Change, Parallel Inheritance Hierarchy |
