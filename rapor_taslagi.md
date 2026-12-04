@@ -55,3 +55,21 @@ Bu nedenle makalede OOP sistemlerinde en etkili ve güvenli kabul edilen **3 tem
 | **Extract Method** *(Metot Çıkarma)* | Çok uzun ve karmaşık bir metodun içindeki belirli bir görev bloğunu kesip ayrı, kısa ve anlamlı isimli bir metot haline getirir. | Long Method, Duplicate Code, Switch Statement, Shotgun Surgery, Primitive Obsession |
 | **Move Method** *(Metot Taşıma)* | Başka bir sınıfın verilerini daha çok kullanan bir metodu, ait olduğu gerçek sınıfa taşır. | Feature Envy, Lazy Class, Inappropriate Intimacy |
 | **Extract Class** *(Sınıf Çıkarma)* | Çok fazla görevi olan büyük bir sınıfı bölerek, her biri tek bir sorumluluğa sahip yeni ve küçük sınıflar oluşturur. | Large Class, Divergent Change, Parallel Inheritance Hierarchy |
+
+---
+
+## 4. Araştırma Metodolojisi ve ISO/IEC 25023 Kalite Metrikleri
+Yazarlar önerdikleri yöntemi doğrulamak için **4 aşamalı** bilimsel bir süreç izlemişlerdir:
+
+* **1. Aşama — Veri Hazırlama:** 2020–2024 yılları arasında **PHP** ve **Java** ile geliştirilmiş **10 gerçek proje** seçilmiştir (8 tanesi GitHub'daki açık kaynak projeler: *iTrust, Hadoop, Invoice Ninja, Bagisto, Elasticsearch, Triangle POS, School Management System, Flight Booking System*; 2 tanesi ise üniversitenin endüstriyel projeleridir).
+* **2. Aşama — Kod Kokusu Tespiti ve İlk Ölçüm:** *SonarQube, DeepSource, CodeClimate* ve *Codacy* araçlarıyla kod kokuları bulunmuş; refactoring yapılmadan önceki kalite puanları *PhpMetrics/PHPUnit* (PHP) ve *JHawk/JDepend* (Java) ile ölçülmüştür.
+* **3. Aşama — Uzman Doğrulaması (Cohen's Kappa):** En az 10 yıl deneyimli iki yazılım uzmanı, yapılan refactoring işlemlerini 5 kriter üzerinden (kod kokusu azaldı mı, işlevsellik korundu mu, okunabilirlik arttı mı vb.) körleme yöntemiyle değerlendirmiştir.
+* **4. Aşama — Refactoring Sonrası Karşılaştırma:** Düzenleme sonrası metrikler tekrar ölçülmüş ve $\Delta Metric = \overline{Metric}_{sonra} - \overline{Metric}_{önce}$ formülüyle değişim yüzdesi hesaplanmıştır.
+
+### ISO/IEC 25023 Standardından Seçilen 5 Kalite Metriği
+ISO/IEC 25023 standardındaki **Bakım Yapılabilirlik (Maintainability)** başlığı altından şu 5 metrik kullanılmıştır (0 ile 1 arasında değer alır; 1'e yaklaştıkça kalite artar):
+1. **MMo-1-G (Modülerlik - Bağımsızlık):** Sınıfların birbirine ne kadar az bağımlı olduğunu ölçer.
+2. **MMo-2-S (Modülerlik - Karmaşıklık):** Kodun içindeki karar yollarının (döngüsel karmaşıklık) ne kadar sade olduğunu ölçer.
+3. **MAn-2-S (Analiz Edilebilirlik):** Bir hata oluştuğunda sebebini bulmayı kolaylaştıran loglama, hata yakalama ve girdi kontrol mekanizmalarının yeterliliğini ölçer.
+4. **MRe-1-G (Yeniden Kullanılabilirlik):** Yazılan sınıfların projenin başka yerlerinde tekrar kullanılmaya ne kadar uygun olduğunu ölçer.
+5. **MTe-1-G (Test Edilebilirlik):** Sınıfların dış bağımlılık olmadan birim testlerle (Unit Test) ne kadar kolay test edilebildiğini ölçer.
