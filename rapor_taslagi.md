@@ -73,3 +73,30 @@ ISO/IEC 25023 standardındaki **Bakım Yapılabilirlik (Maintainability)** başl
 3. **MAn-2-S (Analiz Edilebilirlik):** Bir hata oluştuğunda sebebini bulmayı kolaylaştıran loglama, hata yakalama ve girdi kontrol mekanizmalarının yeterliliğini ölçer.
 4. **MRe-1-G (Yeniden Kullanılabilirlik):** Yazılan sınıfların projenin başka yerlerinde tekrar kullanılmaya ne kadar uygun olduğunu ölçer.
 5. **MTe-1-G (Test Edilebilirlik):** Sınıfların dış bağımlılık olmadan birim testlerle (Unit Test) ne kadar kolay test edilebildiğini ölçer.
+
+---
+
+## 5. Matematiksel Formülasyonlar ve Başarı Kriterleri
+Makalenin en önemli yeniliği, bir refactoring işleminin gerçekten başarılı sayılması ($\Delta Metric > 0$) için net matematiksel sınırlar (eşik değerler) koymasıdır:
+
+1. **MMo-1-G (Bileşen Bağımsızlığı) Formülü:**  
+   Bir sınıfın kararsızlık değeri $I = \frac{EC}{AC + EC}$ formülüyle bulunur ($AC$: bu sınıfa bağımlı olan dış sınıflar; $EC$: bu sınıfın kullandığı dış sınıflar). İyi bir tasarımda $I \le 0.5$ olmalıdır. İyileşme koşulu:
+   $$\Delta Mod1 > 0 \iff \left(\forall x \in P', \; EC_x \le AC_x\right) \land \left(A \ge Mod1 \times B\right)$$
+
+2. **MMo-2-S (Döngüsel Karmaşıklık - Cyclomatic Complexity) Formülü:**  
+   Koddaki bağımsız çalışma yollarının sayısı $CC = E - N + 2P$ ile hesaplanır. Düşük riskli ve okunabilir kod için **$\mathbf{CC \le 10}$** şartı aranır. $CC > 10$ ise kod karmaşık ve riskli kabul edilir.
+
+3. **MAn-2-S (Analiz Edilebilirlik) Formülü:**  
+   Sınıftaki tanısal fonksiyonlar ($DiagFunc$): detaylı hata logları ($LO_c$), açıklayıcı hata yakalama blokları ($EH_c$) ve hatalı veriyi engelleyen girdi kontrolleridir ($VI_c$). Refactoring sonrasında bu kontrollerin sayısı azalmamalıdır ($|Diag| \le |Diag'|$).
+
+4. **MRe-1-G (Yeniden Kullanılabilirlik) Eşik Şartları:**  
+   Bir sınıfın "yeniden kullanılabilir" kabul edilmesi için **6 şartın tamamını aynı anda** sağlaması gerekir:
+   * Dış bağımlılık sayısı az olmalı: **$EC < 5$**
+   * Sınıf içi uyum yüksek olmalı (metotlar ortak veriyi kullanmalı): **$LCOM < 0.5$**
+   * Döngüsel karmaşıklık düşük olmalı: **$CC \le 10$**
+   * Sınıf çok uzun olmamalı: **$LOC < 100$ satır**
+   * Kalıtım ağacı derinliği sığ olmalı: **$DIT < 2$**
+   * Açık (public) metot sayısı sınırlı olmalı: **$PM < 10$**
+
+5. **MTe-1-G (Test Edilebilirlik) Koşulu:**  
+   Refactoring sonrasında sistemdeki test fonksiyonlarının gereksinimleri karşılama oranı korunmalı veya artmalıdır ($\Delta Tes \ge 0$).
