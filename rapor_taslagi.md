@@ -100,3 +100,20 @@ Makalenin en önemli yeniliği, bir refactoring işleminin gerçekten başarıl�
 
 5. **MTe-1-G (Test Edilebilirlik) Koşulu:**  
    Refactoring sonrasında sistemdeki test fonksiyonlarının gereksinimleri karşılama oranı korunmalı veya artmalıdır ($\Delta Tes \ge 0$).
+
+---
+
+## 6. Deneysel Sonuçlar ve Uzman Değerlendirmesi
+10 PHP ve Java projesi üzerinde 17 farklı kod kokusuna uygulanan refactoring işlemlerinin ortalama kalite artış oranları aşağıdaki tabloda özetlenmiştir:
+
+| Kalite Özelliği | Metrik Adı | Ortalama İyileşme | En Çok Fayda Sağlayan Kod Kokuları |
+| :--- | :--- | :---: | :--- |
+| **Modülerlik (Bağımsızlık)** | **MMo-1-G** | **+%11.46** | Large Class, Long Method, Primitive Obsession |
+| **Modülerlik (Karmaşıklık)** | **MMo-2-S** | **+%0.80** | Alternative Classes, Large Class, Long Method |
+| **Analiz Edilebilirlik** | **MAn-2-S** | **+%1.20** | Primitive Obsession, Feature Envy, Large Class |
+| **Yeniden Kullanılabilirlik** | **MRe-1-G** | **+%0.82** | Alternative Classes, Large Class, Long Method |
+| **Test Edilebilirlik** | **MTe-1-G** | **+%3.07** | Primitive Obsession, Long Method, Refused Bequest |
+
+### Uzman Doğrulaması (Cohen's Kappa) Bulguları
+* İncelenen 17 kod kokusunun **13 tanesinde** (*Long Method, Large Class, Switch Statement, Duplicate Code, Feature Envy, Shotgun Surgery* vb.) iki uzman arasında **$\kappa = 1.00$ (Tam Uzlaşı)** sağlanmıştır.
+* *Message Chains* kokusunda **$\kappa = 0.62$**, *Primitive Obsession, Alternative Classes* ve *Inappropriate Intimacy* kokularında ise **$\kappa = 0.55$** bulunmuştur. Bu sonuç, bazı karmaşık kokuların çözümünde projenin yapısına göre farklı refactoring yöntemlerinin tercih edilebildiğini göstermektedir.
