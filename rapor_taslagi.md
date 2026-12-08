@@ -117,3 +117,16 @@ Makalenin en önemli yeniliği, bir refactoring işleminin gerçekten başarıl�
 ### Uzman Doğrulaması (Cohen's Kappa) Bulguları
 * İncelenen 17 kod kokusunun **13 tanesinde** (*Long Method, Large Class, Switch Statement, Duplicate Code, Feature Envy, Shotgun Surgery* vb.) iki uzman arasında **$\kappa = 1.00$ (Tam Uzlaşı)** sağlanmıştır.
 * *Message Chains* kokusunda **$\kappa = 0.62$**, *Primitive Obsession, Alternative Classes* ve *Inappropriate Intimacy* kokularında ise **$\kappa = 0.55$** bulunmuştur. Bu sonuç, bazı karmaşık kokuların çözümünde projenin yapısına göre farklı refactoring yöntemlerinin tercih edilebildiğini göstermektedir.
+
+---
+
+## 7. Eleştirel Değerlendirme: Güçlü Yönler ve Sınırlılıklar
+
+### Makalenin Güçlü Yönleri
+* **Nesnellik ve Kanıtlanabilirlik:** Refactoring işlemini sadece "kod daha güzel göründü" yorumundan kurtarıp ISO/IEC 25023 standardına dayalı matematiksel ispatlara bağlamıştır.
+* **Gerçek Proje Çeşitliliği:** Sadece küçük yapay kod parçaları değil, *Hadoop* ve *Elasticsearch* gibi büyük açık kaynak sistemler ile gerçek kurum projeleri test edilmiştir.
+
+### Makalenin Sınırlılıkları ve Dikkat Çeken Noktalar
+1. **Test Edilebilirlik (MTe-1-G) Düşüşleri:** *Duplicate Code* (-0.111) ve *Feature Envy* (-0.070) gibi bazı durumlarda MTe-1-G puanı düşmüştür. Bunun sebebi, `Extract Class` ile yeni sınıflar oluşturulduğunda test edilmesi gereken yeni birimlerin artması ($B$ değerinin büyümesi), ancak mevcut test sayısının ($A$) aynı anda güncellenmemesidir.
+2. **Dil Kısıtlaması:** Deneyler yalnızca **Java** ve **PHP** dillerinde yapılmıştır; Python, TypeScript veya Go gibi modern dillerdeki sonuçlar incelenmemiştir.
+3. **Sabit Eşik Değerleri:** Yeniden kullanılabilirlik için konulan "maksimum 100 satır kod ($LOC < 100$)" gibi kurallar her proje türünde (örneğin karmaşık bilimsel hesaplama sınıflarında) esneklik gerektirebilir.
