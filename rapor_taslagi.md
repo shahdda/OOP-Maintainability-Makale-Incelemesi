@@ -130,3 +130,12 @@ Makalenin en önemli yeniliği, bir refactoring işleminin gerçekten başarıl�
 1. **Test Edilebilirlik (MTe-1-G) Düşüşleri:** *Duplicate Code* (-0.111) ve *Feature Envy* (-0.070) gibi bazı durumlarda MTe-1-G puanı düşmüştür. Bunun sebebi, `Extract Class` ile yeni sınıflar oluşturulduğunda test edilmesi gereken yeni birimlerin artması ($B$ değerinin büyümesi), ancak mevcut test sayısının ($A$) aynı anda güncellenmemesidir.
 2. **Dil Kısıtlaması:** Deneyler yalnızca **Java** ve **PHP** dillerinde yapılmıştır; Python, TypeScript veya Go gibi modern dillerdeki sonuçlar incelenmemiştir.
 3. **Sabit Eşik Değerleri:** Yeniden kullanılabilirlik için konulan "maksimum 100 satır kod ($LOC < 100$)" gibi kurallar her proje türünde (örneğin karmaşık bilimsel hesaplama sınıflarında) esneklik gerektirebilir.
+
+---
+
+## 8. Sonuç ve Gelecek Çalışmalar
+Bu makale, nesne yönelimli yazılımlarda kod kokularını gidermek için uygulanan refactoring tekniklerinin **modülerlik (%11.46)** ve **test edilebilirlik (%3.07)** başta olmak üzere yazılım kalitesini somut olarak artırdığını matematiksel olarak kanıtlamıştır. Geliştirilen formüller, yazılım ekiplerine hangi refactoring işleminin sistemi gerçekten iyileştirdiğini ölçme imkânı sunmaktadır.
+
+**Gelecek Çalışma Önerileri:**
+* **CI/CD Entegrasyonu:** Önerilen matematiksel kuralların GitHub Actions veya SonarQube gibi araçlara eklenerek her kod gönderiminde (commit) otomatik kalite kontrolü yapılması.
+* **Yapay Zeka ve LLM Desteği:** Makine öğrenmesi ve Büyük Dil Modellerinin (LLM) bu formüllerle birleştirilerek, kod kokusunu otomatik tespit edip kalite puanını kesin olarak artıracak refactoring kodunu kendiliğinden üreten akıllı sistemlerin geliştirilmesi.
